@@ -25,10 +25,90 @@ Including another URLconf
 
 
 
+# from django.contrib import admin
+# from django.urls import path, include
+
+# urlpatterns = [
+#     path('admin/', admin.site.urls),
+#     path("", include("traffic.urls")),
+# ]
+
+
 from django.contrib import admin
 from django.urls import path, include
+from django.contrib.auth.views import LoginView, LogoutView
+
+# urlpatterns = [
+#     path("admin/", admin.site.urls),
+
+#     path(
+#         "login/",
+#         LoginView.as_view(
+#             template_name="login.html",
+#             redirect_authenticated_user=True,
+#         ),
+#         name="login",
+#     ),
+#     path(
+#         "logout/",
+#         LogoutView.as_view(next_page="login"),
+#         name="logout",
+#     ),
+
+#     path("", include("traffic.urls")),
+# ]
+
+
+# from django.contrib import admin
+# from django.urls import path, include
+# from django.contrib.auth.views import LoginView
+# from traffic import views as traffic_views
+
+# urlpatterns = [
+#     path("admin/", admin.site.urls),
+
+#     path(
+#         "login/",
+#         LoginView.as_view(
+#             template_name="login.html",
+#             redirect_authenticated_user=True,
+#         ),
+#         name="login",
+#     ),
+
+#     # Custom logout view (accepts GET, fixes 405)
+#     path("logout/", traffic_views.logout_view, name="logout"),
+
+#     path("", include("traffic.urls")),
+# ]
+
+
+from django.contrib import admin
+from django.urls import path, include
+from django.contrib.auth.views import LoginView
+from django.conf import settings
+from django.conf.urls.static import static
+from traffic import views as traffic_views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
+
+    path(
+        "login/",
+        LoginView.as_view(
+            template_name="login.html",
+            redirect_authenticated_user=True,
+        ),
+        name="login",
+    ),
+
+    # Custom logout view (accepts GET, fixes 405)
+    path("logout/", traffic_views.logout_view, name="logout"),
+    path('verify-accident/<int:accident_id>/', traffic_views.verify_accident, name='verify_accident'),
     path("", include("traffic.urls")),
+
 ]
+
+# ✅ MEDIA FILES FOR ACCIDENT SCREENSHOTS (CRITICAL!)
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

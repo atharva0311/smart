@@ -1,0 +1,389 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Controller Dashboard | AI Powered Smart Traffic Automation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:600,700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    :root{
+      --bg: #f5faff;
+      --card: #ffffff;
+      --text: #0f1724;
+      --muted: #57606a;
+      --primary: #19376d;
+      --accent: #38b6ff;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --glass: rgba(255,255,255,0.95);
+      --shadow: 0 10px 30px rgba(19,55,109,0.10);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:72px;
+    }
+
+    /* NAVBAR */
+    nav.navbar{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:50;
+      background:var(--glass);
+      backdrop-filter:blur(12px);
+      box-shadow:var(--shadow);
+      padding-inline:1.5rem;
+    }
+    .navbar-brand{
+      font-weight:700;
+      color:var(--primary);
+      font-size:1.25rem;
+    }
+    .navbar .nav-link{
+      font-weight:500;
+      font-size:.98rem;
+      padding:.6rem 1rem;
+      position:relative;
+      color:var(--muted);
+    }
+    .navbar .nav-link.active, .navbar .nav-link:hover{color:var(--primary);}
+    .navbar .nav-link::after{
+      content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+      width:0;height:2px;background:var(--accent);transition:width .25s ease;
+    }
+    .navbar .nav-link:hover::after, .navbar .nav-link.active::after{width:50%;}
+
+    /* HERO */
+    .controller-hero{
+      max-width:1200px;margin:1.5rem auto;padding:2.3rem 1.8rem;
+      border-radius:32px;background:linear-gradient(135deg, rgba(25,55,109,0.96), rgba(56,182,255,0.9));
+      color:#fff;box-shadow:0 14px 40px rgba(25,55,109,0.22);text-align:center;
+    }
+    .controller-hero h2{font-size:2rem;font-weight:700;margin-bottom:.3rem;}
+    .controller-hero p{margin:0;opacity:.96;font-size:.98rem;}
+
+    /* STATS CARDS */
+    .stats-grid{margin:2rem 0;}
+    .stat-card{background:var(--card);border-radius:var(--radius);padding:1.5rem;
+      box-shadow:var(--shadow);text-align:center;transition:transform .2s;}
+    .stat-card:hover{transform:translateY(-4px);}
+    .stat-number{font-size:2.5rem;font-weight:700;line-height:1;}
+    .stat-label{font-size:.9rem;color:var(--muted);font-weight:500;}
+
+    /* EVENT CARDS - NEW DESIGN */
+    .event-grid{margin:2rem 0;}
+    .event-card{
+      border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);
+      padding:1.5rem;transition:box-shadow .2s;border-left:4px solid var(--accent);
+    }
+    .event-card.hospital-alerted{border-left-color:var(--danger)!important;background:rgba(220,38,38,0.05);}
+    .event-card.pending{border-left-color:var(--warning);}
+    .event-card.verified{border-left-color:var(--success);background:rgba(22,163,74,0.05);}
+
+    .confidence-badge{
+      font-size:.8rem;font-weight:600;padding:.4rem .8rem;border-radius:20px;
+    }
+    .badge-high{background:linear-gradient(135deg,var(--danger),#ef4444);color:#fff;}
+    .badge-medium{background:linear-gradient(135deg,var(--warning),#f59e0b);color:#fff;}
+    .badge-low{background:var(--accent);color:#fff;}
+
+    .screenshot-container{position:relative;overflow:hidden;border-radius:12px;}
+    .screenshot-container img{width:100%;height:180px;object-fit:cover;}
+    .confidence-overlay{
+      position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.8);
+      color:#fff;padding:.3rem .6rem;border-radius:12px;font-size:.75rem;font-weight:600;
+    }
+
+    /* BUTTONS */
+    .btn-verify-real{background:var(--success)!important;border-color:var(--success)!important;color:#fff!important;}
+    .btn-verify-fake{background:var(--danger)!important;border-color:var(--danger)!important;color:#fff!important;}
+    .btn-verify-real:hover,.btn-verify-fake:hover{opacity:0.9;color:#fff!important;}
+    .btn-traffic-mgmt{background:var(--primary);color:#fff;}
+
+    /* STATUS LABELS */
+    .status-label{padding:.3rem .7rem;border-radius:20px;font-size:.8rem;font-weight:600;}
+    .status-hospital{background:var(--danger);color:#fff;}
+    .status-pending{background:var(--warning);color:#fff;}
+    .status-verified{background:var(--success);color:#fff;}
+    .status-false{background:#6b7280;color:#fff;}
+
+    /* FOOTER */
+    footer{max-width:1200px;margin:0 auto 2.5rem;padding:2rem 1.5rem;
+      border-radius:12px;background:var(--card);box-shadow:var(--shadow);color:var(--muted);}
+    footer h5,footer h6{color:var(--text);}
+    .footer-links a{color:var(--muted);text-decoration:none;font-size:.9rem;}
+    .footer-links a:hover{color:var(--accent);}
+
+    /* AUTO-REFRESH */
+    .auto-refresh{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--muted);}
+    .spinner-border-sm{width:1rem;height:1rem;}
+
+    @media(max-width:768px){
+      .screenshot-container img{height:140px;}
+      .stat-number{font-size:2rem;}
+      .event-card{padding:1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'dashboard' %}">
+      <i class="fas fa-traffic-light me-2"></i>AI Traffic Automation
+    </a>
+    <div class="ms-auto">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">About</a>
+        </li>
+        <li class="nav-item dropdown ms-2">
+          <a class="btn btn-sm btn-outline-secondary" href="#" role="button" data-bs-toggle="dropdown">
+            Controller <i class="fa-solid fa-caret-down ms-1"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item active" href="{% url 'controller_dashboard' %}">Controller Dashboard</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="controller-hero">
+  <h2 class="mb-1">Controller Dashboard</h2>
+  <p class="mb-0">Real-time accident verification | 30-80% confidence cases</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="container pb-5">
+  {% if messages %}
+  <div class="mb-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- STATS ROW -->
+  <div class="stats-grid row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+      <div class="stat-card">
+        <div class="stat-number text-primary">{{ hospital_alerted_count }}</div>
+        <div class="stat-label">Hospital Auto-Alerted</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="stat-card">
+        <div class="stat-number text-warning">{{ pending_count }}</div>
+        <div class="stat-label">Pending Verification</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="stat-card">
+        <div class="stat-number text-success">{{ verified_count }}</div>
+        <div class="stat-label">Verified Today</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="stat-card">
+        <div class="auto-refresh">
+          <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+          Auto-refresh: 10s
+        </div>
+        <div class="stat-label">Live Updates</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTS SECTION -->
+  <div class="event-grid">
+    <h4 class="mb-4" style="color:var(--primary);">
+      <i class="fas fa-exclamation-triangle me-2"></i>Accident Events
+      <span class="badge bg-primary ms-2">{{ total_events }}</span>
+    </h4>
+
+    {% if accident_events %}
+      <div class="row g-4">
+        {% for event in accident_events %}
+        <div class="col-lg-6 col-xl-4">
+          <div class="event-card 
+            {% if event.status == 'hospital_alerted' %}hospital-alerted{% endif %}
+            {% if event.status == 'pending' %}pending{% endif %}
+            {% if event.verified_real %}verified{% endif %}
+            {% if event.status == 'false_alarm' %}border-left-success{% endif %}">
+            
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h6 class="mb-2">
+                <i class="fas fa-car-crash me-2 text-danger"></i>
+                Accident #{{ event.id }}
+              </h6>
+              <span class="confidence-badge 
+                {% if event.confidence > 0.8 %}badge-high{% elif event.confidence > 0.5 %}badge-medium{% else %}badge-low{% endif %}">
+                {{ event.confidence|floatformat:1 }}%
+              </span>
+            </div>
+
+            <!-- SCREENSHOT -->
+            <div class="screenshot-container mb-3">
+              {% if event.screenshot %}
+                <img src="{{ event.screenshot.url }}" alt="Accident Evidence">
+                <div class="confidence-overlay">
+                  {{ event.confidence|floatformat:0 }}%
+                </div>
+              {% else %}
+                <div class="bg-light border rounded d-flex align-items-center justify-content-center" 
+                     style="width:100%;height:180px;">
+                  <i class="fas fa-image text-muted" style="font-size:3rem;"></i>
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- DETAILS -->
+            <div class="mb-3">
+              <p class="mb-1 small"><strong><i class="fas fa-map-marker-alt me-1"></i>Location:</strong> 
+                {{ event.intersection.name|default:"Main Junction" }}</p>
+              <p class="mb-1 small"><strong><i class="fas fa-clock me-1"></i>Time:</strong> 
+                {{ event.timestamp|date:"M d, Y H:i" }}</p>
+              <p class="mb-0 small">
+                <span class="status-label 
+                  {% if event.status == 'hospital_alerted' %}status-hospital{% elif event.status == 'pending' %}status-pending{% elif event.verified_real %}status-verified{% else %}status-false{% endif %}">
+                  {% if event.status == 'hospital_alerted' %}🚨 Hospital Alerted{% elif event.status == 'pending' %}⏳ Pending{% elif event.verified_real %}✅ Verified{% else %}❌ False Alarm{% endif %}
+                </span>
+              </p>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            {% if event.status == 'pending' %}
+            <div class="d-flex gap-2">
+              <form method="POST" action="{% url 'verify_accident' event.id %}" class="d-inline flex-fill">
+                {% csrf_token %}
+                <button type="submit" name="verified_real" value="true" 
+                        class="btn btn-verify-real w-100 fw-semibold">
+                  <i class="fas fa-check-circle me-1"></i>Real Accident
+                </button>
+              </form>
+              <form method="POST" action="{% url 'verify_accident' event.id %}" class="d-inline flex-fill">
+                {% csrf_token %}
+                <button type="submit" name="verified_real" value="false" 
+                        class="btn btn-verify-fake w-100 fw-semibold">
+                  <i class="fas fa-times-circle me-1"></i>False Alarm
+                </button>
+              </form>
+            </div>
+            {% elif event.status == 'hospital_alerted' %}
+            <div class="text-center">
+              <button class="btn btn-traffic-mgmt w-100 fw-semibold">
+                <i class="fas fa-road me-1"></i>Traffic Management
+              </button>
+              <small class="text-muted d-block mt-1">Monitor traffic diversion</small>
+            </div>
+            {% else %}
+            <div class="text-center p-3 bg-light rounded">
+              <i class="fas fa-check-circle text-success" style="font-size:2rem;"></i>
+              <p class="mb-0 fw-semibold text-success mt-2">{{ event.action_taken|title }}</p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- AUTO-REFRESH NOTICE -->
+      {% if accident_events %}
+      <div class="text-center mt-4 p-3 bg-light rounded">
+        <div class="auto-refresh">
+          <i class="fas fa-sync-alt fa-spin text-primary me-1"></i>
+          Dashboard auto-refreshes every 10 seconds
+        </div>
+      </div>
+      {% endif %}
+
+    {% else %}
+      <div class="text-center py-5">
+        <i class="fas fa-road display-4 text-muted mb-4"></i>
+        <h4 class="text-muted mb-3">No Pending Accidents</h4>
+        <p class="text-muted mb-4">All clear on monitored junctions</p>
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle me-2"></i>
+          Controllers should refresh dashboard periodically for new events
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="row gy-3 align-items-start">
+    <div class="col-md-4">
+      <h5 class="mb-1"><i class="fas fa-traffic-light me-2"></i>AI Traffic Automation</h5>
+      <p class="small mb-0">Accident detection and E-Challan system with 91.2% accuracy</p>
+    </div>
+    <div class="col-md-4">
+      <h6 class="fw-bold mb-1">Quick Links</h6>
+      <ul class="list-unstyled small mb-0 footer-links">
+        <li><a href="{% url 'dashboard' %}">Main Dashboard</a></li>
+        <li><a href="{% url 'controller_dashboard' %}">Controller View</a></li>
+        <li><a href="{% url 'about' %}">System Info</a></li>
+      </ul>
+    </div>
+    <div class="col-md-4">
+      <h6 class="fw-bold mb-1">Status</h6>
+      <p class="small mb-0">
+        <i class="fas fa-circle text-success me-1"></i>Live Monitoring Active<br>
+        <i class="fas fa-brain text-primary me-1"></i>YOLOv8 Detection Online
+      </p>
+    </div>
+  </div>
+  <hr class="border-light my-3">
+  <div class="text-center small">
+    &copy; 2026 AI Powered Smart Traffic Automation | Atharva Shinde
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AUTO-REFRESH (10 seconds) -->
+<script>
+  (function(){
+    let refreshCount = 0;
+    setInterval(function(){
+      refreshCount++;
+      // Show refresh indicator
+      document.querySelector('.auto-refresh .spinner-border')?.classList.add('spin');
+      
+      // Hard refresh every 10 refreshes (100s) to get latest data
+      if(refreshCount % 10 === 0){
+        window.location.reload();
+      }
+    }, 10000);
+  })();
+</script>
+
+</body>
+</html>

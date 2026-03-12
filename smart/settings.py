@@ -16,6 +16,20 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Media files for screenshots
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+FAST2SMS_API_KEY = 'i9k2twhnUEvFKD7gYjf4G3mrIBaPOpxWdolJN1eMTR6VZqHC5QCg2r6dLXDIK9eVTufbOy4MlNso5mzF'  # From dashboard
+
+# Phone numbers (10 DIGITS - NO +91)
+TEST_PHONES = ['9067357119']  # Your numbers
+
+
+# Domain for screenshot links
+DOMAIN_URL = 'http://localhost:8000'  # Change to your production URL
+
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -24,7 +38,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-d7kmyt*4rrg1(d3nj0px0$r-%f%7h5uxz3n_g0luz+4)6_f1d3'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 
 ALLOWED_HOSTS = ['*',
@@ -40,6 +54,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'traffic',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
@@ -125,3 +140,21 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') # type: ignore
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_REDIRECT_URL = "dashboard"
+
+# Gmail SMTP Configuration
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'kolhapurtraffic@gmail.com'     # Create new Gmail
+EMAIL_HOST_PASSWORD = 'twbjiibwzwiglvpz'        # Your App Password
+
+# Hospital Emails (update these)
+HOSPITAL_EMAILS = [
+'hospitalai2026@gmail.com'
+]
+
+DEFAULT_FROM_EMAIL = 'AI Traffic Alerts <kolhaapurtraffic@gmail.com>'
+

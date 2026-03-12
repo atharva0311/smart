@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,194 +12,221 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
   <style>
-    :root {
+    :root{
+      --bg: #f5faff;
+      --card: #ffffff;
+      --text: #0f1724;
+      --muted: #57606a;
       --primary: #19376d;
       --accent: #38b6ff;
-      --white: #fff;
-      --bg: #f5faff;
-      --gradient: linear-gradient(to right, #0d47a1, #42a5f5);
+      --shadow: 0 10px 30px rgba(19,55,109,0.10);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
     }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: #333;
+    /* NAVBAR (same style as dashboard) */
+    nav.navbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(12px);
+      box-shadow:var(--shadow);
     }
-
-    /* Navbar */
-    nav.navbar {
-    background: var(--white);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    padding-top: 1rem;   /* Increased vertical space */
-    padding-bottom: 1rem;
+    .navbar-brand{
+      font-weight:700;
+      color:var(--primary);
+      font-size:1.25rem;
     }
-        .navbar-brand {
-    font-weight: 700;
-    color: var(--primary);
-    font-size: 1.5rem;   /* Larger brand text */
+    .navbar .nav-link{
+      font-weight:500;
+      font-size:.98rem;
+      padding:.6rem 1rem;
+      position:relative;
+      color:var(--muted);
     }
-        .navbar .nav-link {
-    font-weight: 500;
-    font-size: 1.1rem;   /* Bigger menu text */
-    padding: 0.6rem 1rem; /* More clickable area */
-    position: relative;
+    .navbar .nav-link.active,
+    .navbar .nav-link:hover{
+      color:var(--primary);
     }
-    .navbar .nav-link::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0%;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
+    .navbar .nav-link::after{
+      content:"";
+      position:absolute;
+      bottom:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:0;
+      height:2px;
+      background:var(--accent);
+      transition:width .25s ease;
     }
     .navbar .nav-link:hover::after,
-    .navbar .nav-link.active::after {
-      width: 50%;
+    .navbar .nav-link.active::after{
+      width:50%;
     }
 
-    /* Section Cards */
-    .section-card {
-      background: #fff;
-      border-radius: 15px;
-      padding: 25px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
+    /* HERO STRIP to echo dashboard hero */
+    .about-hero{
+      max-width:1200px;
+      margin:1.75rem auto 1.5rem;
+      padding:2.2rem 1.8rem;
+      border-radius:32px;
+      background:linear-gradient(135deg, rgba(25,55,109,0.96), rgba(56,182,255,0.9));
+      color:#fff;
+      box-shadow:0 14px 40px rgba(25,55,109,0.22);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1.5rem;
     }
-    .section-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    .about-hero h1{
+      font-size:2.1rem;
+      font-weight:700;
+      margin-bottom:.4rem;
     }
-    .section-card h3 {
-      font-weight: 700;
-      margin-bottom: 15px;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .about-hero p{
+      margin:0;
+      opacity:.96;
+      font-size:.98rem;
     }
-
-    /* Team Photos */
-    .team-photo {
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-
-    /* Tech Badges */
-    .tech-badge {
-      background-color: #e9ecef;
-      padding: 8px 15px;
-      border-radius: 30px;
-      font-size: 14px;
-      margin: 5px;
-      display: inline-block;
-      font-weight: 500;
+    .about-hero-icon{
+      height:54px;width:54px;
+      border-radius:18px;
+      background:rgba(4,16,40,0.8);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--accent);
+      box-shadow:0 0 0 2px rgba(184,224,255,0.4);
+      font-size:1.4rem;
     }
 
-    /* Footer */
-    footer {
-      background: var(--gradient);
-      color: var(--white);
-      padding: 2rem 0;
-      margin-top: 4rem;
+    /* CARDS (match dashboard) */
+    .section-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:25px;
+      box-shadow:var(--shadow);
+      transition:transform .2s ease, box-shadow .2s ease;
+      height:100%;
+      display:flex;
+      flex-direction:column;
     }
-    footer hr {
-      opacity: 0.2;
+    .section-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 14px 34px rgba(19,55,109,0.18);
     }
-    .footer-links a {
-      color: #bbdefb;
-      font-weight: 500;
-      text-decoration: none;
+    .section-card h3{
+      font-weight:700;
+      margin-bottom:15px;
+      color:var(--primary);
+      display:flex;
+      align-items:center;
+      gap:10px;
     }
-    .footer-links a:hover {
-      color: #ffffff;
-    }
-
-    /* Footer layout adjustments */
-    .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 30px;
-      margin: 0;
-    }
-
-    .footer-row > [class*="col-"] {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      padding: 0;
-      flex: 1;
-      min-width: 200px;
+    .section-card p{
+      color:var(--muted);
+      font-size:.95rem;
     }
 
-    /* EXTRA space after description column */
-    .footer-row > .col-md-4:first-child {
-      margin-right: 50px; /* added spacing */
+    .team-photo{
+      width:110px;
+      height:110px;
+      object-fit:cover;
+      border-radius:50%;
+      border:4px solid #fff;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
     }
 
-    .footer-links a {
-      text-decoration: none;
-      color: inherit;
+    .tech-badge{
+      background-color:#e9f3ff;
+      color:#0f172a;
+      padding:8px 15px;
+      border-radius:30px;
+      font-size:13px;
+      margin:4px;
+      display:inline-block;
+      font-weight:500;
     }
 
-    .footer-links a:hover {
-      text-decoration: underline;
+    /* FOOTER like dashboard */
+    footer{
+      max-width:1200px;
+      margin:0 auto 2.5rem;
+      padding:2rem 1.5rem;
+      border-radius:12px;
+      background:var(--card);
+      box-shadow:var(--shadow);
+      color:var(--muted);
+    }
+    footer h5, footer h6{color:var(--text);}
+    .footer-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:.9rem;
+    }
+    .footer-links a:hover{
+      color:var(--accent);
     }
 
-    @media (max-width: 991px) {
-      .footer-row {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
+    @media(max-width:992px){
+      .about-hero{
+        flex-direction:column;
+        text-align:center;
+        align-items:flex-start;
       }
-      .footer-row > [class*="col-"] {
-        align-items: center;
-        margin-right: 0; /* reset margin for mobile */
+      .about-hero-icon{
+        margin-bottom:.4rem;
       }
-    }
-
-    .footer-links li {
-      margin-bottom: 5px;
     }
   </style>
 </head>
 <body>
-{% load static %}
+
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg px-4">
-  <a class="navbar-brand" href="#"><i class="fas fa-traffic-light me-2"></i>Traffic System</a>
-  <ul class="navbar-nav ms-auto">
-    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
-    <li class="nav-item"><a class="nav-link" href="{% url 'live' %}">Live Control</a></li>
-    <li class="nav-item"><a class="nav-link active" href="{% url 'about' %}">About</a></li>
-  </ul>
+  <a class="navbar-brand" href="{% url 'dashboard' %}">
+    <i class="fas fa-traffic-light me-2"></i>Traffic System
+  </a>
+  <div class="ms-auto">
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link active" href="{% url 'about' %}">About</a></li>
+    </ul>
+  </div>
 </nav>
 
+<!-- About Hero -->
+<section class="about-hero">
+  <div class="d-flex align-items-start gap-3">
+    <div class="about-hero-icon">
+      <i class="fas fa-city"></i>
+    </div>
+    <div>
+      <h1>About Smart Traffic Control</h1>
+      <p>Learn how the system combines AI, computer vision, and adaptive signals to keep city traffic safer and smoother.</p>
+    </div>
+  </div>
+</section>
+
 <!-- Main Content -->
-<div class="container py-5">
-  <h1 class="text-center fw-bold mb-5">About Our Project</h1>
+<div class="container pb-5">
   <div class="row g-4">
     <!-- Mission -->
     <div class="col-md-6">
       <div class="section-card">
         <h3><i class="fas fa-bullseye text-primary"></i>Our Mission</h3>
         <p>
-          Our mission is to create an efficient and intelligent Smart Traffic Control System 
-          that reduces congestion, improves safety, and ensures smooth traffic flow 
-          through the integration of real-time monitoring and AI-based decision-making.
+          Our mission is to build an intelligent traffic control platform that reduces congestion,
+          improves safety, and optimizes signal timing using real-time camera feeds and AI-driven analytics.
         </p>
       </div>
     </div>
+
     <!-- Technologies -->
     <div class="col-md-6">
       <div class="section-card">
@@ -214,33 +242,39 @@
         </div>
       </div>
     </div>
+
     <!-- Team -->
     <div class="col-lg-6 d-flex">
       <div class="section-card w-100">
         <h3><i class="fas fa-users"></i>Our Team</h3>
         <div class="d-flex align-items-center mb-4">
-          <img src="{% static 'men.jpg'%}" alt="Atharva Shinde" class="team-photo me-3">
+          <img src="{% static 'men.jpg' %}" alt="Atharva Shinde" class="team-photo me-3">
           <div>
             <h5 class="mb-1">Atharva Shinde</h5>
-            <small class="text-muted">Computer Vision & AI Developer</small>
+            <small class="text-muted">Computer Vision &amp; AI Developer</small>
           </div>
         </div>
         <div class="d-flex align-items-center">
-          <img src="{% static 'women.jpg'%}" alt="Teammate" class="team-photo me-3">
+          <img src="{% static 'women.jpg' %}" alt="Siddhi Jitkar" class="team-photo me-3">
           <div>
             <h5 class="mb-1">Siddhi Jitkar</h5>
-            <small class="text-muted">Frontend Developer & Computer Vision</small>
+            <small class="text-muted">Frontend Developer &amp; Computer Vision</small>
           </div>
         </div>
       </div>
     </div>
+
     <!-- Contact -->
     <div class="col-lg-6 d-flex">
       <div class="section-card w-100">
         <h3><i class="fas fa-envelope text-danger"></i>Contact Us</h3>
-        <p><i class="fas fa-envelope me-2"></i>Email: <a href="mailto:your@email.com">your@email.com</a></p>
+        <p><i class="fas fa-envelope me-2"></i>Email:
+          <a href="mailto:trafficsystem@email.com">trafficsystem@email.com</a>
+        </p>
         <p><i class="fas fa-phone me-2"></i>Phone: +91 12345 67890</p>
-        <p><i class="fab fa-github me-2"></i>GitHub: <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a></p>
+        <p><i class="fab fa-github me-2"></i>GitHub:
+          <a href="https://github.com/trafficsystem" target="_blank">github.com/trafficsystem</a>
+        </p>
       </div>
     </div>
   </div>
@@ -248,36 +282,29 @@
 
 <!-- Footer -->
 <footer>
-  <div class="container">
-    <div class="footer-row">
-      <!-- Description -->
-      <div class="col-md-4">
-        <h5 class="mb-1"><i class="fas fa-traffic-light me-2"></i>Smart Traffic Control</h5>
-        <p class="small mb-0">
-          AI-powered traffic monitoring and adaptive signal control for smarter, safer roads.
-        </p>
-      </div>
-
-      <!-- Quick Links -->
-      <div class="col-md-4">
-        <h6 class="fw-bold mb-1">Quick Links</h6>
-        <ul class="list-unstyled small mb-0 footer-links">
-          <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
-          <li><a href="{% url 'live' %}">Live Control</a></li>
-          <li><a href="{% url 'about' %}">About</a></li>
-        </ul>
-      </div>
-
-      <!-- Follow Us -->
-      <div class="col-md-4">
-        <h6 class="fw-bold mb-1">Follow Us</h6>
-        <p class="small mb-0">Stay connected for updates and features.</p>
-      </div>
+  <div class="row gy-3 align-items-start">
+    <div class="col-md-4">
+      <h5 class="mb-1"><i class="fas fa-traffic-light me-2"></i>Smart Traffic Control</h5>
+      <p class="small mb-0">
+        AI-powered traffic monitoring and adaptive signal control for smarter, safer roads.
+      </p>
     </div>
-    <hr class="border-light my-3">
-    <div class="text-center small">
-      &copy; 2025 Smart Traffic Control | All Rights Reserved
+    <div class="col-md-4">
+      <h6 class="fw-bold mb-1">Quick Links</h6>
+      <ul class="list-unstyled small mb-0 footer-links">
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'live' %}">Live Control</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+      </ul>
     </div>
+    <div class="col-md-4">
+      <h6 class="fw-bold mb-1">Follow Us</h6>
+      <p class="small mb-0">Stay connected for updates and new features.</p>
+    </div>
+  </div>
+  <hr class="border-light my-3">
+  <div class="text-center small">
+    &copy; 2025 Smart Traffic Control | All Rights Reserved
   </div>
 </footer>
 
